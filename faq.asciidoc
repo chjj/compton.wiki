@@ -1,0 +1,23 @@
+FAQ
+===
+:toc:
+:lang: en
+:encoding: utf-8
+:numbered:
+
+Why compton is painting shadow around my conky window?
+------------------------------------------------------
+
+You have to set `own_window_type desktop` in `.conkyrc`, or use `--shadow-exclude` to disable shadow on this specific window (assuming you didn't change the default class of conky window, `--shadow-exclude 'g:e:Conky'`). The former solution is much easier and will make your conky cooperate better with other programs.
+
+conky's `own_window_hints undecorated` has no effect on compton, because we cannot just avoid painting shadows on all undecorated windows.
+
+Why compton is doing something I didn't ask it to do in commandline switches?
+-----------------------------------------------------------------------------
+
+Newer versions of compton by default tries to look for a configuration file and read it. If after you add `--config /dev/null` to your commandline arguments, the problem disappears, then most likely you have a configuration file that changes compton's behavior. Please refer to the man page for where compton looks for a configuration file.
+
+Why there isn't a geekish joke on the bottom of this FAQ?
+---------------------------------------------------------
+
+This typically means the writer is not a humorous person. Provide one if you wish. :-)

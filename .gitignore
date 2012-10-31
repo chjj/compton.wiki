@@ -1,0 +1,8 @@
+# Generated preview files
+*.html
+
+# Other files
+*~
+*.old
+*.bak
+.*.sw*
