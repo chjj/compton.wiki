@@ -42,10 +42,27 @@ ____________________________________________________________________
 Further testing today has showed me that I get best, almost perfect results by:
 
 * Disabling kernel preemption (`CONFIG_PREEMPT`) (keeping `CONFIG_PREEMPT_VOLUNTARY=y`). I haven't tried changing the latter to N as well.
+
 * `compton --vsync drm --paint-on-overlay`. paint-on-overlay is eliminating the sporadic tearing I saw around 50-100px from the top. Now it seems only <10px from the top and very very seldom (fast moving action scenes where the camera swipes left/right)
+
 ____________________________________________________________________
+
+Why the screen flickers sometimes?
+----------------------------------
+
+Typically this is related to the driver. Different combinations of `--paint-on-overlay` and `--dbe` might help.
+
+@DachiChang reported the screen flickers when a drag-n-drop window is created, under FreeBSD with nvidia-drivers-304.64. Possibly a driver issue. He confirms `--paint-on-overlay` kills the flickering issue.
+
+If another application (e.g. conky) is painting to the root window, the screen could as well flicker.
+
+Why an application crashes when going to full-screen, with compton running?
+---------------------------------------------------------------------------
+
+Usually this happens when you are using `--unredir-if-possible`. Some drivers and applications don't work well when compton unredirects the screen. (In particular, the Intel GPU driver, see link:https://bugs.freedesktop.org/show_bug.cgi?id=51151[1], link:https://bbs.archlinux.org/viewtopic.php?pid=967995[2], link:http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=677291[3], link:https://bugs.kde.org/show_bug.cgi?id=255094[4].) You could disable `--unredir-if-possible`, or kill compton before running the problematic application. @mattld said in #76 that he somehow resolved the issue by installing `intel-vaapi-driver`.
 
 Why there isn't a geekish joke on the bottom of this FAQ?
 ---------------------------------------------------------
 
 This typically means the writer is not a humorous person. Provide one if you wish. :-)
+
