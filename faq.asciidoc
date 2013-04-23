@@ -44,6 +44,25 @@ Why an application crashes when going to full-screen, with compton running?
 
 Usually this happens when you are using `--unredir-if-possible`. Some drivers and applications don't work well when compton unredirects the screen. (In particular, the Intel GPU driver, see link:https://bugs.freedesktop.org/show_bug.cgi?id=51151[1], link:https://bbs.archlinux.org/viewtopic.php?pid=967995[2], link:http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=677291[3], link:https://bugs.kde.org/show_bug.cgi?id=255094[4].) You could disable `--unredir-if-possible`, or kill compton before running the problematic application. @mattld said in #76 that he somehow resolved the issue by installing `intel-vaapi-driver`.
 
+Why the shadow of some windows looks weird?
+-------------------------------------------
+
+- Some ARGB windows (usually a terminal with true transparency) have a weird shadow:
++
+image:https://dl.dropboxusercontent.com/u/283669/stc/compton-argb-shadow.png[compton-argb-shadow.png]
++
+This is caused by the way compton (and xcompmgr) draws shadow: Shadow start from a few pixels inside the window, not at the border of a window. So when combined with an ARGB window with white semi-transparent pixels it could look bad. A workaround is `-z`/`clear-shadow`.
++
+- Some ARGB windows with transparent pixels or shaped windows have a rectangular shadow.
++
+Without `-z`/`clear-shadow`:
+image:https://dl.dropboxusercontent.com/u/283669/stc/compton-cairo-clock.png[compton-cairo-clock.png]
++
+With `-z`/`clear-shadow`:
+image:https://dl.dropboxusercontent.com/u/283669/stc/compton-cairo-clock-2.png[compton-cairo-clock-2.png]
++
+This is the normal behavior. There's no way could we draw a shaped shadow. And for ARGB windows, there's no efficient way to detect its shape (reading all the pixels is very costly), nor could we determine the exact shape if semi-transparent pixels are present. You would have to live with it, or disable shadow on those windows entirely with `--shadow-exclude`.
+
 Why there isn't a geekish joke on the bottom of this FAQ?
 ---------------------------------------------------------
 
