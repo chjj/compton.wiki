@@ -30,23 +30,6 @@ image:http://dl.dropbox.com/u/283669/stc/i3-vertical-split-titlebar-win.png[<Scr
 
 The two titlebars are combined into a single window, between those two titlebars is the space for an application window, and as i3 does not try to fill this area, it just contains some random pattern that happens to sit in the memory. If the application window is fully opaque, it could hide the area of the title bar window, but if the application window, or a part of it, becomes semi-transparent, those ugly things will be shown, and, that can't be too great, right? You indeed could avoid this issue by always using horizontal split, though.
 
-Why there's still tearing on the top of the screen with VSync enabled?
-----------------------------------------------------------------------
-
-My own guess is X Render is introducing some extra latency on rendering, and we could not perfectly catch up the VSync time.
-
-@jeroenost 's suggestions:
-
-[quote]
-____________________________________________________________________
-Further testing today has showed me that I get best, almost perfect results by:
-
-* Disabling kernel preemption (`CONFIG_PREEMPT`) (keeping `CONFIG_PREEMPT_VOLUNTARY=y`). I haven't tried changing the latter to N as well.
-
-* `compton --vsync drm --paint-on-overlay`. paint-on-overlay is eliminating the sporadic tearing I saw around 50-100px from the top. Now it seems only <10px from the top and very very seldom (fast moving action scenes where the camera swipes left/right)
-
-____________________________________________________________________
-
 Why the screen flickers sometimes?
 ----------------------------------
 
