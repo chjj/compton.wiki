@@ -28,7 +28,7 @@ Worse yet, i3 combines two such title bar windows into one if they are in the sa
 
 image:http://dl.dropbox.com/u/283669/stc/i3-vertical-split-titlebar-win.png[<Screenshot>]
 
-The two title bars are combined into a single window, between them is the space for an application window, and as i3 does not try to fill this area, it just contains some random pattern that happens to sit in memory. If the application window is fully opaque, it could hide the area of the title bar window, but if the application window, or a part of it, becomes semi-transparent, those ugly things will be shown, and that can't be too great, right? You can avoid this issue by always using horizontal split, though.
+The two title bars are combined into a single window, between them is the space for an application window, and as i3 does not try to fill this area, it just contains some random pattern that happens to sit in memory. If the application window is fully opaque, it could hide the area of the title bar window, but if the application window, or a part of it, becomes semi-transparent, those ugly things will be shown, and that can't be too great, right? You can avoid this issue by always using horizontal split, though. Another workaround is to disable titlebars completely by putting `new_window pixel` in your i3 config.
 
 Why does the screen flicker sometimes?
 --------------------------------------
