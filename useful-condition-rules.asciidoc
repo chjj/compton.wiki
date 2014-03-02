@@ -1,0 +1,16 @@
+Useful condition rules
+======================
+
+Some random useful condition rules for use with `--focus-exclude`, `--shadow-exclude`, `--invert-color-include`, `--fade-exclude`, `--opacity-rule`, etc. ... For those who found using `xprop` a difficulty.
+
+* Match all full-screen windows:
++
+------------------
+fullscreen
+------------------
+
+* Match conky window: (The class name may change if you set `own_window_class` to a different value in `.conkyrc`.)
++
+------------------
+class_g = 'Conky'
+------------------
