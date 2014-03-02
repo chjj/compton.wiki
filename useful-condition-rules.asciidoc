@@ -14,3 +14,9 @@ fullscreen
 ------------------
 class_g = 'Conky'
 ------------------
+
+* Match Macro's Alt-Tab highlight window (so that it doesn't cast an ugly shadow): (Tip from @ikem-krueger.)
++
+------------------
+--shadow-exclude "class_g = 'Marco'"
+------------------
