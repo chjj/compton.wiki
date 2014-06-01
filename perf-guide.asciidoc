@@ -12,13 +12,11 @@ How to improve compton's performance
 - If it's only full-screen applications that have performance issues with compton running, `--unredir-if-possible` causes compton to unredirect the screen (thus with almost zero performance penalty) when there's a full-screen window.
 - One of the first thing you need to check is where the bottleneck is, CPU or GPU. If it's a problem on CPU you will generally see a high CPU usage of either compton or X process. System-wide profiling could be vastly helpful in the case. Problems on GPU are a lot less visible. If your driver doesn't provide a tool to view GPU usage (like `nvidia-smi`), you probably could spot something from increased fan speed or high graphic card performance level.
 - The choice of backend is one of the most important factor. At the time of writing, compton has a X Render backend, and a GLX (OpenGL) backend. Which one is faster? Well, I don't know. Just a list of differences between them I would think of right now regarding performance:
-+
-* X Render is probably partially hardware-accelerated or not accelerated at all, while GLX is usually hardware-accelerated.
-* X Render works on almost any environment (with possibly small glitches on unreliable drivers). GLX/OpenGL is highly dependent on the drivers. With a broken driver (like those VIA ones) there's a chance that it can't work at all.
-* In general GLX backend is faster than X Render and uses less CPU for sane drivers, but this is not always the case.
-* GLX backend has a number of fine-tune options and usually far more control on the driver side that may affect performance. This means GLX backend is more sensitive to driver settings, though.
-* GLX backend generally has better VSync, but that's another story.
-+
+	* X Render is probably partially hardware-accelerated or not accelerated at all, while GLX is usually hardware-accelerated.
+	* X Render works on almost any environment (with possibly small glitches on unreliable drivers). GLX/OpenGL is highly dependent on the drivers. With a broken driver (like those VIA ones) there's a chance that it can't work at all.
+	* In general GLX backend is faster than X Render and uses less CPU for sane drivers, but this is not always the case.
+	* GLX backend has a number of fine-tune options and usually far more control on the driver side that may affect performance. This means GLX backend is more sensitive to driver settings, though.
+	* GLX backend generally has better VSync, but that's another story.
 - A method that almost always works is to throttle the repaints. `--sw-opti` and `--vsync drm/opengl/opengl-oml` both could limit compton's repainting rate to your refresh rate (or to an arbitrary rate, with `--refresh-rate` and `--sw-opti`). Note `--sw-opti` and `--vsync drm/opengl/opengl-oml` are incompatible and using them together may cause frame dropping. `--vsync opengl-swc/opengl-mswc` doesn't have this effect.
 - Your driver options may worth investigating:
 +
@@ -35,9 +33,16 @@ How to improve compton's performance
 * `--glx-copy-from-front` is similar in effect with `--glx-use-copysubbuffermesa` and `--glx-swap-method`, so only one of the three should be used. It generally performs much worse than `--glx-use-copysubbuffermesa` and `--glx-swap-method`.
 * `--glx-no-rebind-pixmap` should work on most drivers (except LLVMpipe), and is useful if you have a window with content rapidly changing.
 +
+- Improper VSync may cause feeling of lagging. Always try disabling all VSync options in your driver and compton before determining it's a performance problem.
+- On GLX backend, bad synchronization between X Render and GLX may lead to some sort of lagging effect (especially with `nvidia-drivers`). Use `--xrender-sync-fence` to deal with it.
 - Compiler optimizations. Usually the bottleneck of compton is not on CPU, but it may help in some degree to tune your `CFLAGS`. Compton could be optimized just like any other program, and you could refer to link:http://www.gentoo.org/doc/en/gcc-optimization.xml[any a generic compilation optimization guide] for more details. No optimization beyond `-O2` has been tested. You are on your own if you use `-O3` or something more aggressive.
 - Certain options are known to cause significant slowdowns, like the background blur and color inversion ones. They typically run faster with GLX backend, but if that doesn't work well enough for you, you may need to disable them. Alpha blending (semi-transparent things) is slower than fully opaque content, yet it shouldn't be a problem in most cases.
-- It could be a problem in the application as well. An example is, with older versions of nvidia-drivers a X Render compositor becomes unusable if an application is doing video playback with VDPAU.
+- For `nvidia-driver` users, note you may need to run `nvidia-settings --load-config-only` to load its settings after X starts.
+- `nvidia-drivers-337.19` seemingly causes lagging on certain cards.
+- It could be a problem in the application as well.
+	* With older versions of nvidia-drivers a X Render compositor becomes unusable if an application is doing video playback with VDPAU.
+	* With `nvidia-drivers` you may see lagging when you drag a window above an OpenGL window.
+	* Other CPU/GPU intensive applications may slow compton down.
 - A performance problem that happens only after a long time of usage may indicate a resource leakage bug in compton.
 - Usage of multiple screens, especially with Xinerama, may have an effect on compton's performance.
 - You should really stay away from a compositor if you use a remote X server.
