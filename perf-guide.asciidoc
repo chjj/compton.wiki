@@ -39,7 +39,7 @@ How to improve compton's performance
 - Certain options are known to cause significant slowdowns, like the background blur and color inversion ones. They typically run faster with GLX backend, but if that doesn't work well enough for you, you may need to disable them. Alpha blending (semi-transparent things) is slower than fully opaque content, yet it shouldn't be a problem in most cases.
 - For `nvidia-driver` users, note you may need to run `nvidia-settings --load-config-only` to load its settings after X starts.
 - `nvidia-drivers-337.19` seemingly causes lagging on certain cards.
-- It could be a problem in the application as well.
+- It could be a problem related to applications:
 	* With older versions of nvidia-drivers a X Render compositor becomes unusable if an application is doing video playback with VDPAU.
 	* With `nvidia-drivers` you may see lagging when you drag a window above an OpenGL window.
 	* Other CPU/GPU intensive applications may slow compton down.
