@@ -49,3 +49,13 @@ Further testing today has showed me that I get best, almost perfect results by:
 
 * `compton --vsync drm --paint-on-overlay`. paint-on-overlay is eliminating the sporadic tearing I saw around 50-100px from the top. Now it seems only <10px from the top and very very seldom (fast moving action scenes where the camera swipes left/right)
 ____________________________________________________________________
+
+- It's reported that with newer nvidia-drivers, putting the following line under the `Section "Screen"` of `xorg.conf` stops tearing:
++
+----
+Option "metamodes" "nvidia-auto-select +0+0 { ForceFullCompositionPipeline = On }"
+----
++
+However it's indicated that it introduces huge (~30%) performance loss on some OpenGL applications.
++
+(link:https://wiki.manjaro.org/index.php?title=Remove_video_tearing_from_nVidia_GTX_600/700/Titan_series[Source], discovered by @bucaneer in #227)
