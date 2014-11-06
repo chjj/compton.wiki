@@ -65,6 +65,11 @@ image:https://dl.dropboxusercontent.com/u/283669/stc/compton-cairo-clock-2.png[c
 +
 This is the normal behavior. There's no way we can draw a shaped shadow, and for ARGB windows, there's no efficient way to detect its shape (reading all the pixels is very costly), nor can we determine the exact shape if semi-transparent pixels are present. You will have to live with it, or disable shadow on those windows entirely with `--shadow-exclude`.
 
+Why can't I type into my AwesomeWM Menubar?
+-------------------------------------------
+
+Make sure `glx-no-rebind-pixmap = true` is commented out of your config.
+
 Why isn't there a geekish joke on the bottom of this FAQ?
 ---------------------------------------------------------
 
