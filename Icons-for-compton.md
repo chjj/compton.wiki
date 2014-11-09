@@ -14,7 +14,7 @@ The icons and images shown in this page are offered under a creative commons zer
 
 **Name:** Plain (scalable SVG format)
 
-![Kill Compton](http://imgh.us/compton_kill_%28plain%29.svg), ![Start Compton](http://imgh.us/compton_start_%28plain%29.svg), ![Generic Compton](http://imgh.us/compton_%28plain%29.svg)
+![Kill Compton](http://imgh.us/compton_kill_%28plain%29.svg) ![Start Compton](http://imgh.us/compton_start_%28plain%29.svg) ![Generic Compton](http://imgh.us/compton_%28plain%29.svg)
 
 
 **Usage:** For linking with scripts that start and stop compton. The third icon (far right) is generic in case your script can toggle compton on and off, or in case you wish to modify the icon without emblems.
