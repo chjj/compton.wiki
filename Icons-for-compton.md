@@ -1,9 +1,9 @@
 ## Compton Icons
 
-##### [The purpose of this Wiki page:]
+##### The purpose of this Wiki page:
 This page is for storing icons for use with compton, xcompmgr and or any other related or user defined scripts that are useful in invoking any part or element of the compton package.
 
-##### [License:]
+##### License of icons on this page:
 The icons and images shown in this page are offered under a creative commons zero (CC0) license. These images can be used, copied, modified, and redistributed for any purpose without attribution.
 
 ##### Adding your icons to this page.
