@@ -20,3 +20,9 @@ class_g = 'Conky'
 ------------------
 --shadow-exclude "class_g = 'Marco'"
 ------------------
+
+* Hide shadow on the short-lived maximized frameless window created by VirtualBox 5 in `UIDesktopWidgetWatchdog::sltRecalculateHostScreenAvailableGeometry()`, which may cause a short flickering effect when VirtualBox starts (#317):
++
+------------------------------------------------------------------------------
+--shadow-exclude 'class_g = "VirtualBox" && name = "VirtualBox" && bounding_shaped && (_NET_WM_STATE@[0]:a = "_NET_WM_STATE_MAXIMIZED_VERT" && _NET_WM_STATE@[1]:a = "_NET_WM_STATE_MAXIMIZED_HORZ" || _NET_WM_STATE@[0]:a = "_NET_WM_STATE_MAXIMIZED_HORZ" && _NET_WM_STATE@[1]:a = "_NET_WM_STATE_MAXIMIZED_VERT") && _NET_WM_WINDOW_TYPE@[0]:a = "_KDE_NET_WM_WINDOW_TYPE_OVERRIDE"'
+------------------------------------------------------------------------------
